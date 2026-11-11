@@ -11,6 +11,21 @@ A bouldering logbook built with React 19 + Vite. **This is a school project.**
 - When code is allowed, keep it small and explain why it is written that way.
 - Tooling, config, docs and git work (like this file) are fine for Claude to do.
 
+## Teach as you go
+
+The student is an absolute beginner. Whenever Claude does something, it
+explains it in plain words, without jargon, or explains the jargon the first time it comes up:
+
+- **Git basics:** what a commit is (a saved snapshot with a note), staging
+  (`git add` = choosing what goes into the snapshot), push/pull (syncing with
+  GitHub), branches, and why small commits are easier to undo and review.
+- **pnpm/Node basics:** what `package.json` and the lockfile are for, what
+  `node_modules` is (downloaded libraries, never committed), and dev vs normal
+  dependencies.
+- **React/JS basics** as they come up: components, props, state, imports.
+- Show the command, say what it does, and invite the student to run it
+  themselves next time. Short explanations are better than long lectures.
+
 ## Git: atomic + Conventional Commits
 
 - **One logical change per commit.** If a commit message needs "and", split it.

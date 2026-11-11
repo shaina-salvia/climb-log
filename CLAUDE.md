@@ -53,9 +53,16 @@ src/
 - The current code (`src/components`, `src/data`) is migrated into this shape
   step by step **by the student**, not in one big rewrite.
 
-## Commands
+## Commands (pnpm, not npm)
 
-- `npm install` · `npm run dev` · `npm run build` · `npm run lint` (oxlint)
+The pnpm version is pinned in `package.json` (`packageManager`), and Corepack
+picks it up. Never commit `package-lock.json`. The lockfile is `pnpm-lock.yaml`.
+
+- `pnpm install`: download the libraries listed in `package.json`
+- `pnpm dev`: start the app at http://localhost:5173
+- `pnpm build`: make the final optimised version in `dist/`
+- `pnpm lint`: check code style with oxlint
+- `pnpm add <pkg>` / `pnpm add -D <pkg>`: add a library (`-D` = only needed while developing)
 
 ## Remote dev VM (planned, not set up yet)
 
@@ -64,8 +71,9 @@ Tailscale SSH. When it exists:
 
 1. `ssh <user>@<vm-tailscale-name>` (Tailscale handles auth).
 2. `git clone https://github.com/shaina-salvia/climb-log.git && cd climb-log`
-3. `npm ci` (installs exact versions from `package-lock.json`).
-4. `npm run dev -- --host` so the Vite server is reachable from the laptop at
+3. `corepack enable && pnpm install --frozen-lockfile` (installs the exact
+   versions from `pnpm-lock.yaml`).
+4. `pnpm dev --host` so the Vite server is reachable from the laptop at
    `http://<vm-tailscale-name>:5173`.
 
 `.gitattributes` forces LF line endings so Windows and Linux checkouts match.

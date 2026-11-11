@@ -1,22 +1,34 @@
-import header from './components/header';
+import {useState} from 'react';
+import Header from './components/header';
 import EntryCard from './components/EntryCard';
 
-//this are fake climbing entries to test the app
-const entries = [
+// this are fake climbing entries to test the app
+const FakeEntries = [
     { id: 1, date: "2026-10-23", grade: "6A", type: "top", attempts: 1, place: "Minimum Gym, Oerlikon", comment: "Great climb!" },
     { id: 2, date: "2026-10-24", grade: "6B", type: "top", attempts: 2, place: "Minimum Gym, Oerlikon", comment: "Challenging but fun!" },
     { id: 3, date: "2026-10-25", grade: "6C", type: "try", attempts: 3, place: "Minimum Gym, Oerlikon", comment: "Need to improve technique." },
 ];
 
 export default function App() {
+    const [entries, setEntries] = useState(FakeEntries);
+
+    function DeleteEntry(id) {
+        if (window.confirm("Are you sure you want to delete this climb?")) {
+            return;
+        }
+        setEntries((entries.filter)((entry) => entry.id !== id));
+    }
+
     return (
         <div className="App">
-            <header />
+            <Header />
+            
+            <h2>LogBook ({entries.length})</h2>
+            {entries.length === 0 && <p>No climbing entries yet. Start logging your climbs!</p>}
 
-            <h2><LogBook> ({fakeentries.length})</h2>
             <ul className="list">
                 {entries.map((entry) => (
-                    <EntryCard key={entry.id} entry={entry} />
+                    <EntryCard key={entry.id} entry={entry} onDelete={DeleteEntry} />
                 ))}
             </ul>
         </div>

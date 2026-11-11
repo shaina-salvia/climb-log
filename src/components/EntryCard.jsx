@@ -1,10 +1,9 @@
-export default function EntryCard({ entry }) {
-    let type = "try";
-
+export default function EntryCard({ entry, onDelete }) {
+    let resultType = "try";
     if (entry.type === "top" && entry.attempts === 1) {
-        type = "flash";
-    } else if (entry.type === "top" && entry.attempts > 1) {
-        type = "top";
+        resultType = "flash";
+    } else if (entry.result === "top" && entry.attempts > 1) {
+        resultType = "top";
     }
 
     const labels = {
@@ -14,14 +13,14 @@ export default function EntryCard({ entry }) {
     };
 
     const attemptLabel =
-        entry.attempts === 1 ? "1 attempt" : `${entry.attempts} attempts`;
+        entry.attempts === 1 ? "1 attempt" : `${entry.attempts} attempts at`;
 
     return (
-        <li className="info">
+        <li className={`card ${resultType}`}>
             <span className="grade">{entry.grade}</span>
 
-            <span className="info">
-                <span className="result">{labels[type]}</span>
+            <div className="info">
+                <span className="result">{labels[resultType]}</span>
                 <span className="meta">
                     {entry.place}, {entry.date}
                 </span>
@@ -29,7 +28,7 @@ export default function EntryCard({ entry }) {
                     {attemptLabel}
                     {entry.comment && ` - ${entry.comment}`}
                 </span>
-            </span>
+            </div>
         </li>
     );
 }

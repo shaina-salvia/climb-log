@@ -16,7 +16,6 @@ export default function App() {
     function addEntry(newEntry) {
         setEntries([newEntry, ...entries]);
     }
-
     function deleteEntry(id) {
         if (!window.confirm('Are you sure you want to delete this climb?')) {
             return;
@@ -28,6 +27,7 @@ export default function App() {
     return (
         <div className="App">
             <Header />
+            <EntryForm onAdd={addEntry} />
 
             <h2>LogBook ({entries.length})</h2>
             {entries.length === 0 && (

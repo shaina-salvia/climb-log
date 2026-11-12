@@ -1,8 +1,9 @@
 export default function EntryCard({ entry, onDelete }) {
-    let resultType = "try";
+
+     let resultType = "try";
     if (entry.type === "top" && entry.attempts === 1) {
         resultType = "flash";
-    } else if (entry.result === "top" && entry.attempts > 1) {
+    } else if (entry.type === "top" && entry.attempts > 1) {
         resultType = "top";
     }
 
@@ -13,7 +14,7 @@ export default function EntryCard({ entry, onDelete }) {
     };
 
     const attemptLabel =
-        entry.attempts === 1 ? "1 attempt" : `${entry.attempts} attempts at`;
+        entry.attempts === 1 ? "1 attempt" : `${entry.attempts} attempts`;
 
     return (
         <li className={`card ${resultType}`}>
@@ -29,6 +30,9 @@ export default function EntryCard({ entry, onDelete }) {
                     {entry.comment && ` - ${entry.comment}`}
                 </span>
             </div>
+            <button className="delete" onClick={() => onDelete(entry.id)}>
+            delete
+            </button>
         </li>
     );
 }

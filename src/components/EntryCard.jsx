@@ -1,9 +1,11 @@
-export default function EntryCard({ entry, onDelete }) {
+//this component represents a single climbing entry card,it shows the grade, result type, and so on. It also has a delete button to remove the entry from the list.
 
+export default function EntryCard({ entry, onDelete }) {
+//result type based on attempts, it shows either try, top, or flash
      let resultType = "try";
     if (entry.type === "top" && entry.attempts === 1) {
         resultType = "flash";
-    } else if (entry.type === "top" && entry.attempts > 1) {
+    } else if (entry.type === "flash" && entry.attempts > 1) {
         resultType = "top";
     }
 
@@ -15,6 +17,7 @@ export default function EntryCard({ entry, onDelete }) {
 
     const attemptLabel =
         entry.attempts === 1 ? "1 attempt" : `${entry.attempts} attempts`;
+
 
     return (
         <li className={`card ${resultType}`}>

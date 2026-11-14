@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import EntryForm from './components/EntryForm';
 import EntryCard from './components/EntryCard';
+
 
 // these are fake climbing entries to test the app
 const fakeEntries = [
@@ -11,7 +12,22 @@ const fakeEntries = [
 ];
 
 export default function App() {
-    const [entries, setEntries] = useState(fakeEntries);
+    const LOCAL_STORAGE_KEY = 'ClimbingEntries';
+
+    function loadEntries() {
+        try {
+            const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+            return saved ? JSON.parse(saved) : [];
+        } catch {
+            return [];
+        }
+    }
+
+    const [entries, setEntries] = useState(loadEntries());
+
+    useEffect(() => {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(entries));
+    }, [entries]);
 
     function addEntry(newEntry) {
         setEntries([newEntry, ...entries]);

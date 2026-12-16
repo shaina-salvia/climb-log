@@ -3,16 +3,13 @@ import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import EntryForm from './components/EntryForm';
 import EntryCard from './components/EntryCard';
+import LoginScreen from './components/LoginScreen';
+import {watchUserAuthState} from './adapters/auth.js';
 
-
-// these are fake climbing entries to test the app
-const fakeEntries = [
-    { id: 1, date: '2026-10-23', grade: '6A', type: 'top', attempts: 1, place: 'Minimum Gym, Oerlikon', comment: 'Great climb!' },
-    { id: 2, date: '2026-10-24', grade: '6B', type: 'top', attempts: 2, place: 'Minimum Gym, Oerlikon', comment: 'Challenging but fun!' },
-    { id: 3, date: '2026-10-25', grade: '6C', type: 'try', attempts: 3, place: 'Minimum Gym, Oerlikon', comment: 'Need to improve technique.' },
-];
 export default function App() {
     const LOCAL_STORAGE_KEY = 'ClimbingEntries';
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
 
 // function to load entries from local storage
     function loadEntries() {
@@ -29,6 +26,16 @@ export default function App() {
     useEffect(() => {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(entries));
     }, [entries]);
+    useEffect(() => {
+        const watch = watchUserAuthState((firebaseUser) => {
+            setLoading(false);
+            setUser(firebaseUser);
+        });
+        return () => {
+            watch();
+        };
+    }, []);
+
 // function to add a new entry to the list
     function addEntry(newEntry) {
         setEntries([newEntry, ...entries]);
@@ -38,9 +45,18 @@ export default function App() {
         if (!window.confirm('Are you sure you want to delete this climb?')) {
             return;
         }
-// filter out the entry with the given id and update the state
-        setEntries((currentEntries) => currentEntries.filter((entry) => entry.id !== id));
+// filter out the entry with the given id and update the state    
+    setEntries((currentEntries) => currentEntries.filter((entry) => entry.id !== id));
     }
+
+
+if (loading) {
+        return <div>Loading...</div>;  
+}
+if (!user) {
+        return <LoginScreen />;
+}
+
 //render the app with the header, entry form, and list of entries
     return (
         <div className="App">

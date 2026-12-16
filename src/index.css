@@ -1,4 +1,5 @@
 /*style for the entire app, asked claude to create a dark theme for the app */
+@import '@firebase-oss/ui-styles/dist.min.css';
 :root {  
   --bg: #707070;        /* page background, grey like a gym wall */  
   --surface: #ffffff;   /* cards and the form */  

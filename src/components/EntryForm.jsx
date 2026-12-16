@@ -45,7 +45,7 @@ export default function EntryForm({ onAdd }) {
     }
 
     return (
-        <form className="form" onSubmit={handleSubmit}>
+        <form className="field" onSubmit={handleSubmit}>
             <div className="row">
                 <label className="field">
                     date

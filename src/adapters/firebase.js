@@ -10,3 +10,6 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
+
+import {initializeUI} from '@firebase-oss/ui-core';
+export const ui = initializeUI({app});

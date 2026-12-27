@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FONT_GRADES, V_GRADES, NUM_GRADES } from "../data/grade";
 import { PLACES } from "../data/places";
 import { STYLE } from "../data/style";
+import { burstConfetti } from "../ui/confetti.js";
 
 const HOLD_TYPES = ["crimp", "sloper", "jug", "pinch", "edge"];
 
@@ -42,6 +43,8 @@ export default function EntryForm({ onAdd }) {
             attempts,
             style,
         });
+        // after onAdd, so a problem with the confetti can never stop a save
+        burstConfetti(event.nativeEvent.submitter); // the button that was pressed
     }
 
     return (
